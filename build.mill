@@ -1,0 +1,10 @@
+//| mill-jvm-version: system
+
+package build
+
+import mill.*
+import scalalib.*
+
+object `package` extends SbtModule {
+    def scalaVersion = "3.10.1"
+}
