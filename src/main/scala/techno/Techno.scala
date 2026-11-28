@@ -1,11 +1,11 @@
 package techno
 
 @main def main(): Unit = {
-    println(calculateUsingDiameter(10))
-    println(calculateUsingDiameter(42))
+    println(solve1(10))
+    println(solve1(42))
 }
 
-def calculateUsingDiameter(diameter: Int): Double = {
+def solve1(diameter: Int): Double = {
     assert(diameter % 2 == 0)
     calculateUsingRadius(diameter / 2)
 }
