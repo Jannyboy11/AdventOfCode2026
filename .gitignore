@@ -1,3 +1,7 @@
 .bsp
+.metals
+.lake
 .idea
+.vscode
 out
+lake-manifest.json
