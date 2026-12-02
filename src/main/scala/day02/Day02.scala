@@ -36,7 +36,7 @@ def solve1(program: IndexedSeq[Colour]): Int =
 
 def solve2(program: IndexedSeq[Colour]): Int =
     // order: RED, VIOLET, BLUE, GREEN, YELLOW, ORAGE
-    val ordering: Ordering[Colour] = scala.math.Ordering.by((colour: Colour) => (colour.ordinal + 6 - 1) % 6).reverse
+    val ordering: Ordering[Colour] = Ordering.by((colour: Colour) => (colour.ordinal + 6 - 1) % 6).reverse
     val sortedProgram = program.sorted(using ordering)
     solve1(sortedProgram)
 
