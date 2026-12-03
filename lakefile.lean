@@ -9,3 +9,6 @@ lean_lib Parsing
 
 lean_exe Day01 where
   root := `Day01
+
+lean_exe Day02 where
+  root := `Day02
