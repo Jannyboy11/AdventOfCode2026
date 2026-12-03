@@ -44,25 +44,19 @@ def solve1(forest: Forest): Int = {
     sum
 }
 
-def isTree2(forest: Forest, x: Int, y: Int): Boolean =
-    0 <= x && x < forest.head.size &&
-        0 <= y && y < forest.size &&
-        isTree(forest, x, y)
-
 def isSquareRotated(forest: Forest, topLeftX: Int, topLeftY: Int, delta: Int, rotation: Int): Boolean = {
-    // rotation: clockwise.
     assert(0 <= rotation && rotation < delta)
     assert(0 <= delta && delta < forest.size && delta < forest.head.size)
 
-    val (x1, y1) = (topLeftX, topLeftY)                                                 // top left corner
-    val (x2, y2) = (topLeftX + delta - rotation, topLeftY + rotation)                   // top right corner
-    val (x3, y3) = (topLeftX - rotation, topLeftY + delta - rotation)                   // bottom left corner
-    val (x4, y4) = (topLeftX + delta - rotation, topLeftY + delta + rotation)           // bottom right corner
+    val (x1, y1) = (topLeftX + rotation, topLeftY)                           // top left corner
+    val (x2, y2) = (topLeftX + delta, topLeftY + rotation)                   // top right corner
+    val (x3, y3) = (topLeftX, topLeftY + delta - rotation)                   // bottom left corner
+    val (x4, y4) = (topLeftX + delta - rotation, topLeftY + delta)           // bottom right corner
 
-    isTree2(forest, x1, y1) &&
-        isTree2(forest, x2, y2) &&
-        isTree2(forest, x3, y3) &&
-        isTree2(forest, x4, y4)
+    isTree(forest, x1, y1) &&
+        isTree(forest, x2, y2) &&
+        isTree(forest, x3, y3) &&
+        isTree(forest, x4, y4)
 }
 
 def countSquares2(forest: Forest, delta: Int): Int = {
@@ -81,11 +75,24 @@ def countSquares2(forest: Forest, delta: Int): Int = {
 
 def solve2(forest: Forest): Int = {
     var sum = 0
-    for (delta <- 1 until Math.max(forest.size, forest.head.size)) {
+    for (delta <- 1 until Math.min(forest.size, forest.head.size)) {
         sum += countSquares2(forest, delta)
     }
     sum
 }
+
+@main def main(): Unit = {
+
+    val result1 = solve1(input)
+    println(result1)
+
+    val result2 = solve2(input)
+    println(result2)
+
+}
+
+
+// Testing code
 
 @main def test2(): Unit = {
     def stringToForest(string: String): Forest =
@@ -98,12 +105,13 @@ def solve2(forest: Forest): Int = {
           |.....
           |#...#
           |""".stripMargin)
-    val exampleForest1 = stringToForest(""".#...
-                                          |....#
-                                          |.....
-                                          |#....
-                                          |...#.
-                                          |""".stripMargin)
+    val exampleForest1 = stringToForest(
+        """.#...
+          |....#
+          |.....
+          |#....
+          |...#.
+          |""".stripMargin)
     val exampleForest2 = stringToForest(
         """..#..
           |.....
@@ -126,14 +134,4 @@ def solve2(forest: Forest): Int = {
     for (forest <- forests) {
         println(solve2(forest))
     }
-}
-
-@main def main(): Unit = {
-
-    val result1 = solve1(input)
-    println(result1)
-
-    val result2 = solve2(input) // 617 is too low. TODO test on example inputs.
-    println(result2)
-
 }
