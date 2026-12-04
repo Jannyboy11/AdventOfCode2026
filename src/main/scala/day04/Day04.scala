@@ -46,10 +46,8 @@ def isSubsequencesMatch(subsequences: Seq[Seq[Colour]]): Boolean = {
 
     val iterator = subsequences.iterator
     var sequence: Seq[Colour] = iterator.next()
-
     while iterator.hasNext do
-        val next = iterator.next()
-        matchColours(next, sequence) match
+        matchColours(iterator.next(), sequence) match
             case colours: Seq[Colour] => sequence = colours
             case NoMatch => return false
 
