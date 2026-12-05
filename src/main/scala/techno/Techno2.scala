@@ -134,12 +134,12 @@ def wireLength(stroopwafel: Stroopwafel): Long = {
     val points = collectPoints(stroopwafel)
     val distanceTable = buildDistanceTable(points)
     val (pathLength, path) = OpenTSP.solve(distanceTable)
-    println("wire length for single stroopwafel " + pathLength)
+    println("Wire length for single stroopwafel: " + pathLength)
     pathLength
 }
 
 @main def main2(): Unit = {
-    println(input.map(wireLength).sum)
+    println("Total: " + input.map(wireLength).sum)
 }
 
 
