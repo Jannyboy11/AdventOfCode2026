@@ -1,6 +1,6 @@
 package techno
 
-@main def main(): Unit = {
+@main def main1(): Unit = {
     println(solve1(10))
     println(solve1(42))
 }
